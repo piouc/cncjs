@@ -62,7 +62,8 @@ module.exports = {
     interpolation: {
       prefix: '{{',
       suffix: '}}'
-    }
+    },
+    compatibilityJSON: 'v3'
   },
   transform: function(file, enc, done) {
     'use strict';

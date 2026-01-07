@@ -1,6 +1,6 @@
 #!/bin/bash
 
-yarn run package-sync
+npm run package-sync
 
 mkdir -p dist
 rm -rf dist/*
@@ -17,10 +17,10 @@ cross-env NODE_ENV=production babel "electron-app/**/*.js" \
 popd
 
 babel -d dist/cncjs/server src/server
-i18next-scanner --config i18next-scanner.server.config.js \"src/server/**/*.{html,js,jsx}\" \"!src/server/i18n/**\" \"!**/node_modules/**\"
+i18next-scanner --config i18next-scanner.server.config.js \"src/server/**/*.{html,js,jsx}\" \"!src/server/i18n/**\" \"!**/node_modules/**\" || true
 
 cross-env NODE_ENV=production webpack-cli --config webpack.config.production.js
-i18next-scanner --config i18next-scanner.app.config.js \"src/app/**/*.{html,js,jsx}\" \"!src/app/i18n/**\" \"!**/node_modules/**\"
+i18next-scanner --config i18next-scanner.app.config.js \"src/app/**/*.{html,js,jsx}\" \"!src/app/i18n/**\" \"!**/node_modules/**\" || true
 
 mkdir -p dist/cncjs/app
 mkdir -p dist/cncjs/server

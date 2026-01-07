@@ -1,5 +1,5 @@
 # Sync package dependencies
-yarn run package-sync
+npm run package-sync
 
 # Prepare output directory
 if (Test-Path -Path "output") {

@@ -37,10 +37,9 @@ $ git checkout -b my-feature-branch -t origin/master
 
 ### Step 3: Install
 
-Run `yarn install` to install the dependencies in the local node_modules folder:
+Run `npm install` to install the dependencies in the local node_modules folder:
 ```bash
-$ npm install -g yarn
-$ yarn install
+$ npm install
 ```
 
 ### Step 4: Commit
@@ -63,9 +62,9 @@ $ git rebase upstream/master
 
 ### Step 6: Build (Optional)
 
-Run `yarn build` to make sure the build succeed:
+Run `npm run build` to make sure the build succeed:
 ```bash
-$ yarn build
+$ npm run build
 ```
 
 ### Step 7: Push
@@ -109,11 +108,11 @@ git push origin master
 
 ## Running Local Development Server
 
-Make sure you have the latest Node.js version installed, and run `yarn dev` to start a local development server for development and testing. Every code changes will trigger webpack Hot Module Replacement (HMR) which will be really useful while developing in React.
+Make sure you have the latest Node.js version installed, and run `npm run dev` to start a local development server for development and testing. Every code changes will trigger webpack Hot Module Replacement (HMR) which will be really useful while developing in React.
 
 ```bash
-$ yarn install  # Ensure that packages are installed
-$ yarn dev  # It may take several minutes...
+$ npm install  # Ensure that packages are installed
+$ npm run dev  # It may take several minutes...
   :  :  :
 Server is listening on 0.0.0.0:8000
 ```
@@ -130,8 +129,8 @@ Now you're ready to go!
 ## Running Production Build
 
 ```bash
-$ yarn install  # Ensure that packages are installed
-$ yarn build
+$ npm install  # Ensure that packages are installed
+$ npm run build
 $ ./bin/cncjs -vv
   :  :  :
 Server is listening on 0.0.0.0:8000
@@ -141,22 +140,22 @@ Server is listening on 0.0.0.0:8000
 
 #### macOS (x64)
 ```bash
-$ yarn build && yarn build:macos-x64
+$ npm run build && npm run build:macos-x64
 ```
 
 #### macOS (arm64)
 ```bash
-$ yarn build && yarn build:macos-arm64
+$ npm run build && npm run build:macos-arm64
 ```
 
 #### Windows (x64)
 ```bash
-$ yarn build && yarn build:windows-x64
+$ npm run build && npm run build:windows-x64
 ```
 
 #### Linux (x64)
 ```bash
-$ yarn build && yarn build:linux-x64
+$ npm run build && npm run build:linux-x64
 ```
 
 ## Localization

@@ -42,23 +42,20 @@ jobs:
         echo "• RUNNER_OS=$RUNNER_OS"
         echo "• RUNNER_TEMP=$RUNNER_TEMP"
         echo "• RUNNER_TOOL_CACHE=$RUNNER_TOOL_CACHE"
-    - name: Install Yarn package manager
-      run: npm install -g yarn
     - name: Install necessary dependencies and perform initial checks
       run: |
-        yarn up
-        yarn install
-        yarn lint
-        yarn test
+        npm install
+        npm run lint
+        npm test
     - name: Run "build" script
       if: github.ref_type == 'tag'
-      run: yarn run build
+      run: npm run build
     - name: Run "build-latest" script
       if: github.ref_type == 'branch'
-      run: yarn run build-latest
+      run: npm run build-latest
     - name: Build Linux binaries
       run: |
-        yarn run build:linux
+        npm run build:linux
     - name: Prepare release assets
       shell: bash
       run: |
@@ -89,13 +86,13 @@ jobs:
         popd
         ls -al output releases/linux
         if [[ "$GITHUB_REF_TYPE" == "branch" && "$GITHUB_REF_NAME" == "master" ]]; then
-          yarn github-release delete \
+          npx github-release delete \
             --owner=cncjs \
             --repo=cncjs \
             --tag="${GITHUB_REF_NAME}-latest" \
             --release-name="${GITHUB_REF_NAME}" \
             "*-linux*";
-          yarn github-release upload \
+          npx github-release upload \
             --owner=cncjs \
             --repo=cncjs \
             --tag="${GITHUB_REF_NAME}-latest" \
@@ -144,22 +141,19 @@ jobs:
         echo "• RUNNER_OS=$RUNNER_OS"
         echo "• RUNNER_TEMP=$RUNNER_TEMP"
         echo "• RUNNER_TOOL_CACHE=$RUNNER_TOOL_CACHE"
-    - name: Install Yarn package manager
-      run: npm install -g yarn
     - name: Install necessary dependencies and perform initial checks
       run: |
-        yarn up
-        yarn install
-        yarn lint
-        yarn test
+        npm install
+        npm run lint
+        npm test
     - name: Run "build" script
       if: github.ref_type == 'tag'
-      run: yarn run build
+      run: npm run build
     - name: Run "build-latest" script
       if: github.ref_type == 'branch'
-      run: yarn run build-latest
+      run: npm run build-latest
     - name: Build macOS binaries
-      run: yarn run build:macos-x64
+      run: npm run build:macos-x64
     - name: Prepare release assets
       shell: bash
       run: |
@@ -171,13 +165,13 @@ jobs:
         cp -af "output/${PRODUCT_NAME}-${PACKAGE_VERSION}.dmg" "releases/macos/${PACKAGE_NAME}-${PACKAGE_VERSION}-macos-x64.dmg"
         ls -al output releases/macos
         if [[ "$GITHUB_REF_TYPE" == "branch" && "$GITHUB_REF_NAME" == "master" ]]; then
-          yarn github-release delete \
+          npx github-release delete \
             --owner=cncjs \
             --repo=cncjs \
             --tag="${GITHUB_REF_NAME}-latest" \
             --release-name="${GITHUB_REF_NAME}" \
             "*-macos-x64.*";
-          yarn github-release upload \
+          npx github-release upload \
             --owner=cncjs \
             --repo=cncjs \
             --tag="${GITHUB_REF_NAME}-latest" \
@@ -226,22 +220,19 @@ jobs:
         echo "• RUNNER_OS=$RUNNER_OS"
         echo "• RUNNER_TEMP=$RUNNER_TEMP"
         echo "• RUNNER_TOOL_CACHE=$RUNNER_TOOL_CACHE"
-    - name: Install Yarn package manager
-      run: npm install -g yarn
     - name: Install necessary dependencies and perform initial checks
       run: |
-        yarn up
-        yarn install
-        yarn lint
-        yarn test
+        npm install
+        npm run lint
+        npm test
     - name: Run "build" script
       if: github.ref_type == 'tag'
-      run: yarn run build
+      run: npm run build
     - name: Run "build-latest" script
       if: github.ref_type == 'branch'
-      run: yarn run build-latest
+      run: npm run build-latest
     - name: Build macOS binaries
-      run: yarn run build:macos-arm64
+      run: npm run build:macos-arm64
     - name: Prepare release assets
       shell: bash
       run: |
@@ -253,13 +244,13 @@ jobs:
         cp -af "output/${PRODUCT_NAME}-${PACKAGE_VERSION}-arm64.dmg" "releases/macos/${PACKAGE_NAME}-${PACKAGE_VERSION}-macos-arm64.dmg"
         ls -al output releases/macos
         if [[ "$GITHUB_REF_TYPE" == "branch" && "$GITHUB_REF_NAME" == "master" ]]; then
-          yarn github-release delete \
+          npx github-release delete \
             --owner=cncjs \
             --repo=cncjs \
             --tag="${GITHUB_REF_NAME}-latest" \
             --release-name="${GITHUB_REF_NAME}" \
             "*-macos-arm64.*";
-          yarn github-release upload \
+          npx github-release upload \
             --owner=cncjs \
             --repo=cncjs \
             --tag="${GITHUB_REF_NAME}-latest" \
@@ -310,22 +301,19 @@ jobs:
         echo "• RUNNER_OS=$RUNNER_OS"
         echo "• RUNNER_TEMP=$RUNNER_TEMP"
         echo "• RUNNER_TOOL_CACHE=$RUNNER_TOOL_CACHE"
-    - name: Install Yarn package manager
-      run: npm install -g yarn
     - name: Install necessary dependencies and perform initial checks
       run: |
-        yarn up
-        yarn install
-        yarn lint
-        yarn test
+        npm install
+        npm run lint
+        npm test
     - name: Run "build" script
       if: github.ref_type == 'tag'
-      run: yarn run build
+      run: npm run build
     - name: Run "build-latest" script
       if: github.ref_type == 'branch'
-      run: yarn run build-latest
+      run: npm run build-latest
     - name: Build Windows binaries
-      run: yarn run build:windows
+      run: npm run build:windows
     - name: Prepare release assets
       shell: bash
       run: |
@@ -337,13 +325,13 @@ jobs:
         cp -af "output/${PRODUCT_NAME} Setup ${PACKAGE_VERSION}.exe" "releases/windows/${PACKAGE_NAME}-${PACKAGE_VERSION}-windows-x64.exe"
         ls -al output releases/windows
         if [[ "$GITHUB_REF_TYPE" == "branch" && "$GITHUB_REF_NAME" == "master" ]]; then
-          yarn github-release delete \
+          npx github-release delete \
             --owner=cncjs \
             --repo=cncjs \
             --tag="${GITHUB_REF_NAME}-latest" \
             --release-name="${GITHUB_REF_NAME}" \
             "*-windows*";
-          yarn github-release upload \
+          npx github-release upload \
             --owner=cncjs \
             --repo=cncjs \
             --tag="${GITHUB_REF_NAME}-latest" \
